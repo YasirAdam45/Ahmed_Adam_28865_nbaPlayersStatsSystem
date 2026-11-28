@@ -120,6 +120,24 @@ Seven tables are built from the data, and the eighth (the audit log) is created 
 
 Run the checks from the repository root: `python data/quality_check.py`
 
+## Phase III - Database (PDB) Creation
+
+| Item | Value |
+|---|---|
+| PDB name | `b_28865_ahmed_nba_db` |
+| Admin user | `ahmed_admin` (DBA role) |
+| Data tablespace | `nba_data` (100M, autoextend 10M, max 1G) |
+| Index tablespace | `nba_idx` (50M, autoextend 10M, max 500M) |
+| Temp tablespace | `nba_temp` (50M, autoextend 10M, max 500M) |
+| EM Express | https://localhost:5565/em |
+
+**Scripts:** [`database/setup/`](database/setup/)
+01_create_pdb.sql, 02_create_user.sql, 03_tablespaces.sql, 04_archive_log.sql, 05_verify.sql
+
+**Archive logging:** a CDB-wide setting (shared redo logs and control file), so it cannot be enabled for a single PDB. See the comment in 04_archive_log.sql.
+
+**Evidence:** [`screenshots/`](screenshots/)
+
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
