@@ -1,6 +1,6 @@
-# Data Dictionary – NBA Players Stats System (Phase IV)
+# Data Dictionary – NBA Players Stats System 
 
-**Student:** Ahmed Adam | **ID:** 28865 | **Course:** INSY 8311
+**Student:** Ahmed Adam | **ID:** 28865 | **Course:** INSY 8311 | **Group:** B
 
 Eight tables in 3NF, built in the `nba_data` tablespace. Indexes live in `nba_idx`. Surrogate keys are identity columns. Every constraint is named (`pk_`, `fk_`, `uq_`, `ck_`, `nn_`).
 
