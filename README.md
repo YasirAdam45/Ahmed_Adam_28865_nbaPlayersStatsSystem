@@ -138,6 +138,62 @@ Run the checks from the repository root: `python data/quality_check.py`
 
 **Evidence:** [`screenshots/`](screenshots/)
 
+## Phase IV - Tables, Data Loading and Validation
+
+Builds the 8 tables of the NBA Players Stats System in Third Normal Form, enforces data rules with named constraints, loads the real Kaggle data through a staging area, and validates the result.
+
+
+### Tables
+`DIVISIONS`, `POSITIONS`, `SEASONS`, `TEAMS`, `PLAYERS`, `PLAYER_SEASON_STATS`, `TEAM_SEASON_STATS`, `STAT_AUDIT_LOG`. All are stored in the `nba_data` tablespace, with indexes in `nba_idx`. Primary keys are identity columns.
+
+Design note: `player_id` in the raw CSV is not unique per player (for example `P00001` is shared by 46 names), so a player is identified by the pair (`player_id`, `player_name`), giving 8,045 players.
+
+### Constraints
+All six types are used (PK, FK, NOT NULL, UNIQUE, CHECK, DEFAULT), every one is named (`pk_`, `fk_`, `uq_`, `ck_`, `nn_`), and all are ENABLED and VALIDATED. Project rules include `games_played BETWEEN 0 AND 82`, `fg_pct BETWEEN 0 AND 1`, `wins + losses <= 82`, and a champion must have made the playoffs.
+
+### Referential actions
+| Foreign key | Rule |
+|---|---|
+| fk_teams_divisions | ON DELETE SET NULL |
+| fk_players_positions | ON DELETE SET NULL |
+| fk_player_season_stats_players | ON DELETE CASCADE |
+| fk_player_season_stats_seasons / _teams | NO ACTION |
+| fk_team_season_stats_teams / _seasons | NO ACTION |
+
+Oracle has no ON UPDATE CASCADE. Keys are never updated, and if one had to change, a procedure would insert the new parent, repoint the children, then delete the old parent.
+
+### Indexes and views
+- Indexes on every foreign key (some covered by unique indexes), one composite index `(season_id, team_id)`, one function-based index `UPPER(player_name)`, and an execution plan before and after.
+- Views: `vw_player_season_report` (reporting), `vw_season_scoring_summary` and `vw_team_franchise_summary` (GROUP BY), `vw_championship_history` (WITH READ ONLY), `vw_qualified_player_stats` (WITH CHECK OPTION).
+
+### Data loading
+1. Raw CSV files loaded into text-only staging tables (`stg_player_season_stats`, `stg_team_season_records`) with SQL Developer Import Data.
+2. Cleaning script trims spaces, merges franchise code variants, removes summary rows, invalid values and duplicates, and logs the rows changed per step in `stg_cleaning_log`.
+3. Insert into the real tables, parents first, then children.
+
+| Table | Rows |
+|---|---|
+| divisions | 6 |
+| positions | 5 |
+| seasons | 47 |
+| teams | 30 |
+| players | 8,045 |
+| player_season_stats | 50,785 |
+| team_season_stats | 1,410 |
+
+### Scripts
+| Folder | Scripts |
+|---|---|
+| `database/ddl/` | 01_create_tables, 02_constraints, 03_indexes, 04_views |
+| `database/dml/` | 05_staging_load, 06_clean, 07_load_tables, two SQL*Loader `.ctl` files |
+| `database/tests/` | 08_constraint_tests, 09_cascade_tests, 10_validation |
+| `queries/` | 01_joins, 02_group_by, 03_subqueries, 04_view_queries |
+
+Run order: 01, 02, 05, load CSVs, 06, 07, 03, 04, then 08, 09, 10 and the queries.
+
+### Evidence
+Screenshots of every test, with the PDB name visible, are in [screenshots/phase4/](screenshots/phase4/).
+
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
