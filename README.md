@@ -79,14 +79,6 @@ Seven tables are built from the data, and the eighth (the audit log) is created 
 | Restriction trigger | Blocks data changes on non-working days |
 | Custom exceptions | Unknown player and duplicate stat line |
 
-## Project Phases
-
-- **Phase 0:** Research and proposal: `docs/research/`, `docs/proposal/`, `docs/presentation/`
-- **Phase I:** Business process modeling: `docs/business_process/`
-- **Phase II:** Data sourcing and normalization: `data/`, `docs/design/`
-- **Innovation:** Tableau dashboard: `innovation/` (added in Phase VII)
-- Later phases are added as they are completed.
-
 ## Phase I - Business Process Modeling
 
 **Process:** Player Season Stat Recording. A clerk enters a stat line, which is submitted to `add_player_season_stat`. The Oracle database checks that the player exists, rejects duplicates, validates the statistics, applies the non-working-day rule, inserts the record and writes an audit log entry. The clerk corrects any rejected entry. Analysts, coaches and scouts retrieve the data, and the auditor reviews the audit log.
