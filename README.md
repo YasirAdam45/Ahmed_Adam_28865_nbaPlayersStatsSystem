@@ -186,6 +186,23 @@ Run order: 01, 02, 05, load CSVs, 06, 07, 03, 04, then 08, 09, 10 and the querie
 ### Evidence
 Screenshots of every test, with the PDB name visible, are in [screenshots/phase4/](screenshots/phase4/).
 
+## Phase V - PL/SQL Development
+
+Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
+
+| Component | Objects |
+|---|---|
+| Functions (4) | `true_shooting_pct`, `team_win_pct`, `is_valid_stat_line`, `get_player_id` |
+| Procedures (4) | `add_player_season_stat`, `trade_player`, `get_player_summary`, `update_team_record` |
+| Package | `nba_players_pkg` (explicit cursor + BULK COLLECT, FORALL, private function) |
+| Window functions (5) | RANK, LAG, running SUM, DENSE_RANK, AVG OVER |
+| Transactions | SAVEPOINT / ROLLBACK in `trade_player` (rollback proof in tests) |
+
+- Design answers: [plsql/README.md](plsql/README.md)
+- Code: [plsql/procedures](plsql/procedures), [plsql/functions](plsql/functions), [plsql/packages](plsql/packages), [plsql/analytics](plsql/analytics)
+- Test scripts and results: [tests/](tests/) and [tests/test_results.md](tests/test_results.md)
+- Evidence: [screenshots/](screenshots/)
+
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
