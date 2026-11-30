@@ -200,7 +200,7 @@ Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
 
 - Design answers: [plsql/README.md](plsql/README.md)
 - Code: [plsql/procedures](plsql/procedures), [plsql/functions](plsql/functions), [plsql/packages](plsql/packages), [plsql/analytics](plsql/analytics)
-- Test scripts and results: [tests/](tests/) and [tests/test_results.md](tests/test_results.md)
+- Test scripts : [tests/](tests/)
 - Evidence: [screenshots/](screenshots/)
 
 ## References
