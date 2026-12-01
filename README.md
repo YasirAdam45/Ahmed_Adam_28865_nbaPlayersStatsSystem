@@ -34,20 +34,20 @@ Licence: CC0: Public Domain (permits educational and academic use). The data hol
 
 ## Innovation
 
-**Option:** Analytics dashboard. **Tool:** Tableau Desktop, connected live to the Oracle pluggable database.
+**Option:** User interface. **Tool:** Python + Streamlit (`oracledb`), connected live to the Oracle pluggable database.
 
-The dashboard reads Oracle views (created in Phase IV) through a read-only database user. It is documented in the [`innovation/`](innovation/) folder.
+The app reads Oracle views (created in Phase IV) through a read-only database user. It is documented in the [innovation/](https://github.com/YasirAdam45/Ahmed_Adam_28865_nbaPlayersStatsSystem/blob/main/innovation) folder.
 
-| Dashboard sheet | Oracle view | What it shows | Filters |
+| App page | Oracle view | What it shows | Filters |
 |---|---|---|---|
 | Team performance | `vw_team_season_summary` | Wins, net rating, playoff and championship seasons per team | Season, era, conference, division |
 | Payroll vs wins | `vw_team_season_summary` | Whether higher payroll produces more wins | Season, era, team |
 | Season league leaders | `vw_season_leaders` | Top 10 scorers of the selected season | Season, position |
 | Player comparison | `vw_player_season_detail` | Points per 36 minutes, PER and win shares across seasons for chosen players | Player, team, season |
 
-**Business rules stay in PL/SQL.** Tableau only reads data. New stat lines enter the database through `add_player_season_stat`, where the triggers validate every value and write the audit log. The live demo adds a stat line with the procedure, refreshes the Tableau data source and shows the new row on the dashboard.
+Business rules stay in PL/SQL. Streamlit only displays data and calls procedures. New stat lines enter the database through `add_player_season_stat`, where the triggers validate every value and write the audit log. The live demo adds a stat line from the app's entry form, which calls the procedure, and shows the new row on the page.
 
-**Documentation (`innovation/` folder):** what the dashboard does, how to connect and run it, the Tableau workbook, and screenshots.
+**Documentation (`innovation/` folder):** what the app does, how to connect and run it, the Streamlit code, and screenshots.
 
 ## Planned Tables
 
