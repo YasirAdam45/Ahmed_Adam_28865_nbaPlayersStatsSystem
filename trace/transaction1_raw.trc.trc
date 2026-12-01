@@ -1,0 +1,182 @@
+Trace file C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn1_small.trc
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\app\LENOVO\product\21c\dbhomeXE
+Node name           : DESKTOP-5N1COKI
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:1349M/8071M, Ph+PgF:2624M/12708M 
+Instance name: xe
+Redo thread mounted by this instance: 1
+Oracle process number: 53
+Windows thread id: 1624, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-01T12:42:52.821653+02:00 (B_28865_AHMED_NBA_DB(5))
+*** SESSION ID:(142.28321) 2026-12-01T12:42:52.821653+02:00
+*** CLIENT ID:() 2026-12-01T12:42:52.821653+02:00
+*** SERVICE NAME:(b_28865_ahmed_nba_db) 2026-12-01T12:42:52.821653+02:00
+*** MODULE NAME:(SQL Developer) 2026-12-01T12:42:52.821653+02:00
+*** ACTION NAME:() 2026-12-01T12:42:52.821653+02:00
+*** CLIENT DRIVER:(jdbcthin : 23.7.0.25.01) 2026-12-01T12:42:52.821653+02:00
+*** CONTAINER ID:(5) 2026-12-01T12:42:52.821653+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-01T12:42:52.821653+02:00
+*** CONNECTION ID:(YMWqenSBR0WTGTdykxH+Nw==) 2026-12-01T12:42:52.821653+02:00
+ 
+=====================
+PARSING IN CURSOR #2362772173744 len=76 dep=0 uid=109 oct=47 lid=109 tim=9337207646 hv=4121335952 ad='7ff6ed9cefe8' sqlid='6w65783uud64h'
+BEGIN DBMS_MONITOR.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+END OF STMT
+EXEC #2362772173744:c=0,e=11612,p=5,cr=78,cu=0,mis=1,r=1,dep=0,og=1,plh=0,tim=9337207333
+WAIT #2362772173744: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=463 tim=9337210906
+WAIT #2362772173744: nam='SQL*Net message from client' ela= 701 driver id=1413697536 #bytes=1 p3=0 obj#=463 tim=9337211656
+=====================
+PARSING IN CURSOR #2363094284360 len=728 dep=0 uid=109 oct=47 lid=109 tim=9337211780 hv=1359257245 ad='7ff6f07e6020' sqlid='5yaurap8h97nx'
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+END OF STMT
+PARSE #2363094284360:c=0,e=34,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9337211779
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 14 driver id=1413697536 #bytes=1 p3=0 obj#=463 tim=9337212557
+EXEC #2363094284360:c=0,e=149,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337212589
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 2018 driver id=1413697536 #bytes=1 p3=0 obj#=463 tim=9337214660
+CLOSE #2363094284360:c=0,e=25,dep=0,type=3,tim=9337214804
+CLOSE #2362772173744:c=0,e=5,dep=0,type=0,tim=9337214833
+=====================
+PARSING IN CURSOR #2362772157760 len=42 dep=1 uid=0 oct=3 lid=0 tim=9337215797 hv=844002283 ad='7ff6f0c83de0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2362772157760:c=0,e=370,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=9337215796
+EXEC #2362772157760:c=6004,e=4178,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1884964958,tim=9337220318
+FETCH #2362772157760:c=103,e=102,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=9337220597
+STAT #2362772157760 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=83 us cost=1 size=15 card=1)'
+CLOSE #2362772157760:c=131,e=130,dep=1,type=0,tim=9337220778
+=====================
+PARSING IN CURSOR #2362772157760 len=42 dep=1 uid=0 oct=3 lid=0 tim=9337221155 hv=844002283 ad='7ff6f0c83de0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2362772157760:c=66,e=67,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337221154
+EXEC #2362772157760:c=121,e=121,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337221709
+FETCH #2362772157760:c=21,e=22,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=9337221806
+STAT #2362772157760 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=18 us cost=1 size=15 card=1)'
+CLOSE #2362772157760:c=82,e=83,dep=1,type=0,tim=9337221919
+=====================
+PARSING IN CURSOR #2362772157760 len=42 dep=1 uid=0 oct=3 lid=0 tim=9337221987 hv=844002283 ad='7ff6f0c83de0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2362772157760:c=19,e=19,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337221987
+EXEC #2362772157760:c=15,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337222089
+FETCH #2362772157760:c=10,e=10,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=9337222125
+STAT #2362772157760 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=6 us cost=1 size=15 card=1)'
+CLOSE #2362772157760:c=88,e=88,dep=1,type=1,tim=9337222236
+=====================
+PARSING IN CURSOR #2362772173744 len=75 dep=0 uid=109 oct=6 lid=109 tim=9337223188 hv=2408693965 ad='7ff6f0760df0' sqlid='dykf22u7t3h6d'
+UPDATE player_season_stats SET games_played = games_played WHERE ROWNUM = 1
+END OF STMT
+PARSE #2362772173744:c=8872,e=8308,p=0,cr=6,cu=0,mis=1,r=0,dep=0,og=1,plh=724728530,tim=9337223188
+=====================
+PARSING IN CURSOR #2362773035432 len=92 dep=1 uid=109 oct=3 lid=109 tim=9337223659 hv=1153934546 ad='7ff6f08de0b0' sqlid='7yf8wpp2cg96k'
+SELECT COUNT(*) FROM HOLIDAYS WHERE HOLIDAY_DATE = :B3 AND HOLIDAY_DATE BETWEEN :B2 AND :B1 
+END OF STMT
+PARSE #2362773035432:c=191,e=191,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=9337223659
+PARSE #2362772157760:c=16,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337224131
+EXEC #2362772157760:c=27,e=26,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337224208
+FETCH #2362772157760:c=19,e=19,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=9337224254
+CLOSE #2362772157760:c=11,e=11,dep=2,type=3,tim=9337224289
+EXEC #2362773035432:c=1329,e=1328,p=0,cr=2,cu=0,mis=1,r=0,dep=1,og=1,plh=826667421,tim=9337225072
+FETCH #2362773035432:c=15,e=16,p=0,cr=1,cu=0,mis=0,r=1,dep=1,og=1,plh=826667421,tim=9337225161
+STAT #2362773035432 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=19 us)'
+STAT #2362773035432 id=2 cnt=0 pid=1 pos=1 obj=0 op='FILTER  (cr=1 pr=0 pw=0 str=1 time=13 us)'
+STAT #2362773035432 id=3 cnt=0 pid=2 pos=1 obj=75867 op='INDEX UNIQUE SCAN UQ_HOLIDAYS_HOLIDAY_DATE (cr=1 pr=0 pw=0 str=1 time=10 us cost=1 size=9 card=1)'
+CLOSE #2362773035432:c=1,e=1,dep=1,type=3,tim=9337225352
+=====================
+PARSING IN CURSOR #2362771097936 len=168 dep=1 uid=109 oct=2 lid=109 tim=9337226193 hv=3530551470 ad='7ff6f08e5460' sqlid='0md4umr96zw5f'
+INSERT INTO RULE_AUDIT_LOG (DB_USER, TABLE_NAME, OPERATION, RESULT, REASON) VALUES (SYS_CONTEXT('USERENV', 'SESSION_USER'), UPPER(:B4 ), UPPER(:B3 ), UPPER(:B2 ), :B1 )
+END OF STMT
+PARSE #2362771097936:c=201,e=201,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=9337226193
+=====================
+PARSING IN CURSOR #2362770633864 len=40 dep=2 uid=0 oct=3 lid=0 tim=9337227082 hv=2821867121 ad='7ff6fa5a24d8' sqlid='47r1y8yn34jmj'
+select default$ from col$ where rowid=:1
+END OF STMT
+PARSE #2362770633864:c=444,e=445,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=9337227081
+EXEC #2362770633864:c=895,e=895,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=2191121161,tim=9337228125
+FETCH #2362770633864:c=21,e=22,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=2191121161,tim=9337228211
+STAT #2362770633864 id=1 cnt=1 pid=0 pos=1 obj=21 op='TABLE ACCESS BY USER ROWID COL$ (cr=1 pr=0 pw=0 str=1 time=16 us cost=1 size=15 card=1)'
+CLOSE #2362770633864:c=147,e=146,dep=2,type=3,tim=9337228393
+PARSE #2362772157760:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337228511
+EXEC #2362772157760:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337228573
+FETCH #2362772157760:c=10,e=11,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=9337228609
+CLOSE #2362772157760:c=7,e=7,dep=2,type=3,tim=9337228641
+PARSE #2362772157760:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337228689
+EXEC #2362772157760:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=9337228730
+FETCH #2362772157760:c=6,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=9337228760
+CLOSE #2362772157760:c=5,e=5,dep=2,type=3,tim=9337228788
+EXEC #2362771097936:c=2485,e=4059,p=0,cr=6,cu=10,mis=1,r=1,dep=1,og=1,plh=2339878963,tim=9337230362
+STAT #2362771097936 id=1 cnt=0 pid=0 pos=1 obj=75875 op='LOAD TABLE CONVENTIONAL  RULE_AUDIT_LOG (cr=0 pr=0 pw=0 str=1 time=678 us)'
+STAT #2362771097936 id=2 cnt=1 pid=1 pos=1 obj=75876 op='SEQUENCE  ISEQ$$_75875 (cr=0 pr=0 pw=0 str=1 time=558 us)'
+CLOSE #2362771097936:c=0,e=1,dep=1,type=3,tim=9337230594
+=====================
+PARSING IN CURSOR #2362771119552 len=6 dep=1 uid=109 oct=44 lid=109 tim=9337230642 hv=255718823 ad='0' sqlid='8ggw94h7mvxd7'
+COMMIT
+END OF STMT
+PARSE #2362771119552:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=9337230641
+XCTEND rlbk=0, rd_only=0, tim=9337230737
+EXEC #2362771119552:c=0,e=753,p=0,cr=0,cu=1,mis=0,r=0,dep=1,og=0,plh=0,tim=9337231479
+CLOSE #2362771119552:c=0,e=0,dep=1,type=3,tim=9337231534
+EXEC #2362772173744:c=5478,e=8274,p=0,cr=12,cu=14,mis=0,r=1,dep=0,og=1,plh=724728530,tim=9337231584
+STAT #2362772173744 id=1 cnt=0 pid=0 pos=1 obj=75723 op='UPDATE  PLAYER_SEASON_STATS (cr=3 pr=0 pw=0 str=1 time=527 us)'
+STAT #2362772173744 id=2 cnt=1 pid=1 pos=1 obj=0 op='COUNT STOPKEY (cr=3 pr=0 pw=0 str=1 time=51 us)'
+STAT #2362772173744 id=3 cnt=1 pid=2 pos=1 obj=75723 op='TABLE ACCESS FULL PLAYER_SEASON_STATS (cr=3 pr=0 pw=0 str=1 time=49 us cost=239 size=152355 card=50785)'
+WAIT #2362772173744: nam='SQL*Net message to client' ela= 4 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337231856
+WAIT #2362772173744: nam='SQL*Net message from client' ela= 850 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337232743
+PARSE #2363094284360:c=0,e=56,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9337233031
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 5 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337233199
+EXEC #2363094284360:c=0,e=136,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337233234
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 4767 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337238053
+CLOSE #2363094284360:c=0,e=26,dep=0,type=3,tim=9337238264
+CLOSE #2362772173744:c=0,e=10,dep=0,type=0,tim=9337238309
+XCTEND rlbk=1, rd_only=0, tim=9337238834
+WAIT #0: nam='log file sync' ela= 141 buffer#=11322 sync scn=11090708 p3=0 obj#=-1 tim=9337239525
+WAIT #0: nam='SQL*Net message to client' ela= 2 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337239906
+WAIT #0: nam='SQL*Net message from client' ela= 959 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337240893
+PARSE #2363094284360:c=0,e=34,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9337241037
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 5 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337241167
+EXEC #2363094284360:c=0,e=121,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337241195
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 6372 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337247615
+CLOSE #2363094284360:c=0,e=28,dep=0,type=3,tim=9337247775
+=====================
+PARSING IN CURSOR #2362772173744 len=46 dep=0 uid=109 oct=47 lid=109 tim=9337250001 hv=2286357496 ad='7ff6ed88af58' sqlid='dv2mxxu44f2zs'
+BEGIN DBMS_MONITOR.SESSION_TRACE_DISABLE; END;
+END OF STMT
+PARSE #2362772173744:c=0,e=2166,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=9337250000
+EXEC #2362772173744:c=7157,e=565,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337250745
+
+*** 2026-12-01T12:42:52.911376+02:00 (B_28865_AHMED_NBA_DB(5))
+
+*** TRACE CONTINUES IN FILE C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn2_large.trc ***
+

@@ -1,0 +1,524 @@
+Trace file C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn2_large.trc
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\app\LENOVO\product\21c\dbhomeXE
+Node name           : DESKTOP-5N1COKI
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:1350M/8071M, Ph+PgF:2624M/12708M 
+Instance name: xe
+Redo thread mounted by this instance: 1
+Oracle process number: 53
+Windows thread id: 1624, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-01T12:42:52.916373+02:00 (B_28865_AHMED_NBA_DB(5))
+*** SESSION ID:(142.28321) 2026-12-01T12:42:52.916373+02:00
+*** CLIENT ID:() 2026-12-01T12:42:52.916373+02:00
+*** SERVICE NAME:(b_28865_ahmed_nba_db) 2026-12-01T12:42:52.916373+02:00
+*** MODULE NAME:(SQL Developer) 2026-12-01T12:42:52.916373+02:00
+*** ACTION NAME:() 2026-12-01T12:42:52.916373+02:00
+*** CLIENT DRIVER:(jdbcthin : 23.7.0.25.01) 2026-12-01T12:42:52.916373+02:00
+*** CONTAINER ID:(5) 2026-12-01T12:42:52.916373+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-01T12:42:52.916373+02:00
+*** CONNECTION ID:(YMWqenSBR0WTGTdykxH+Nw==) 2026-12-01T12:42:52.916373+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn1_small.trc ***
+
+=====================
+PARSING IN CURSOR #2362772182944 len=76 dep=0 uid=109 oct=47 lid=109 tim=9337298411 hv=4121335952 ad='7ff6ed9cefe8' sqlid='6w65783uud64h'
+BEGIN DBMS_MONITOR.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+END OF STMT
+EXEC #2362772182944:c=0,e=573,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337298408
+WAIT #2362772182944: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337303940
+WAIT #2362772182944: nam='SQL*Net message from client' ela= 1074 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337305065
+PARSE #2363094284360:c=0,e=45,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9337305247
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 8 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337305465
+EXEC #2363094284360:c=0,e=231,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337305530
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 3520 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337309130
+CLOSE #2363094284360:c=0,e=36,dep=0,type=3,tim=9337309305
+CLOSE #2362772182944:c=0,e=9,dep=0,type=0,tim=9337309359
+PARSE #2362772157760:c=0,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337310093
+EXEC #2362772157760:c=0,e=32,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=9337310210
+FETCH #2362772157760:c=0,e=20,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=9337310260
+CLOSE #2362772157760:c=0,e=12,dep=1,type=3,tim=9337310297
+=====================
+PARSING IN CURSOR #2362772182944 len=58 dep=0 uid=109 oct=6 lid=109 tim=9337311119 hv=2687618327 ad='7ff6ed8574f0' sqlid='0t4fpr2h33m8r'
+UPDATE player_season_stats SET games_played = games_played
+END OF STMT
+PARSE #2362772182944:c=0,e=1680,p=0,cr=2,cu=0,mis=1,r=0,dep=0,og=1,plh=878749952,tim=9337311119
+EXEC #2362773035432:c=0,e=48,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=826667421,tim=9337311528
+FETCH #2362773035432:c=0,e=16,p=0,cr=1,cu=0,mis=0,r=1,dep=1,og=1,plh=826667421,tim=9337311612
+CLOSE #2362773035432:c=0,e=1,dep=1,type=3,tim=9337311665
+WAIT #2362772182944: nam='db file scattered read' ela= 403 file#=28 block#=1296 blocks=8 obj#=75723 tim=9337319216
+WAIT #2362772182944: nam='db file scattered read' ela= 389 file#=28 block#=1305 blocks=7 obj#=75723 tim=9337324958
+WAIT #2362772182944: nam='db file scattered read' ela= 432 file#=28 block#=1312 blocks=8 obj#=75723 tim=9337330176
+WAIT #2362772182944: nam='db file scattered read' ela= 493 file#=28 block#=1321 blocks=7 obj#=75723 tim=9337336505
+WAIT #2362772182944: nam='db file scattered read' ela= 383 file#=28 block#=1328 blocks=8 obj#=75723 tim=9337340577
+WAIT #2362772182944: nam='db file scattered read' ela= 376 file#=28 block#=1337 blocks=7 obj#=75723 tim=9337346087
+WAIT #2362772182944: nam='db file scattered read' ela= 540 file#=28 block#=1344 blocks=8 obj#=75723 tim=9337351112
+WAIT #2362772182944: nam='db file scattered read' ela= 403 file#=28 block#=1353 blocks=7 obj#=75723 tim=9337356255
+WAIT #2362772182944: nam='db file scattered read' ela= 410 file#=28 block#=1360 blocks=8 obj#=75723 tim=9337360468
+WAIT #2362772182944: nam='db file scattered read' ela= 1689 file#=28 block#=1369 blocks=7 obj#=75723 tim=9337367275
+WAIT #2362772182944: nam='db file scattered read' ela= 365 file#=28 block#=1376 blocks=8 obj#=75723 tim=9337372717
+WAIT #2362772182944: nam='db file scattered read' ela= 351 file#=28 block#=1385 blocks=7 obj#=75723 tim=9337378331
+WAIT #2362772182944: nam='db file scattered read' ela= 778 file#=28 block#=1392 blocks=8 obj#=75723 tim=9337384047
+WAIT #2362772182944: nam='db file scattered read' ela= 396 file#=28 block#=1401 blocks=7 obj#=75723 tim=9337388977
+WAIT #2362772182944: nam='db file scattered read' ela= 540 file#=28 block#=1408 blocks=8 obj#=75723 tim=9337393597
+WAIT #2362772182944: nam='db file scattered read' ela= 3323 file#=28 block#=1538 blocks=124 obj#=75723 tim=9337401400
+WAIT #2362772182944: nam='db file scattered read' ela= 567 file#=28 block#=1662 blocks=2 obj#=75723 tim=9337472348
+WAIT #2362772182944: nam='db file scattered read' ela= 3023 file#=28 block#=1666 blocks=124 obj#=75723 tim=9337476853
+WAIT #2362772182944: nam='db file sequential read' ela= 429 file#=27 block#=3 blocks=1 obj#=2 tim=9337521219
+WAIT #2362772182944: nam='db file scattered read' ela= 455 file#=28 block#=1790 blocks=2 obj#=75723 tim=9337552840
+WAIT #2362772182944: nam='db file scattered read' ela= 2983 file#=28 block#=1794 blocks=124 obj#=75723 tim=9337557837
+WAIT #2362772182944: nam='db file scattered read' ela= 628 file#=28 block#=1918 blocks=2 obj#=75723 tim=9337629472
+WAIT #2362772182944: nam='db file scattered read' ela= 2732 file#=28 block#=1922 blocks=124 obj#=75723 tim=9337634000
+WAIT #2362772182944: nam='db file scattered read' ela= 470 file#=28 block#=2046 blocks=2 obj#=75723 tim=9337708947
+WAIT #2362772182944: nam='db file sequential read' ela= 247 file#=28 block#=2049 blocks=1 obj#=75723 tim=9337710485
+WAIT #2362772182944: nam='db file sequential read' ela= 180 file#=28 block#=1289 blocks=1 obj#=75723 tim=9337710723
+WAIT #2362772182944: nam='db file scattered read' ela= 267 file#=28 block#=2176 blocks=2 obj#=75723 tim=9337711043
+WAIT #2362772182944: nam='db file scattered read' ela= 2698 file#=28 block#=2050 blocks=124 obj#=75723 tim=9337713960
+WAIT #2362772182944: nam='db file scattered read' ela= 538 file#=28 block#=2174 blocks=2 obj#=75723 tim=9337784441
+WAIT #2362772182944: nam='db file scattered read' ela= 816 file#=28 block#=2224 blocks=16 obj#=75723 tim=9337786589
+WAIT #2362772182944: nam='db file scattered read' ela= 791 file#=28 block#=2240 blocks=16 obj#=75723 tim=9337787628
+EXEC #2362771097936:c=199,e=198,p=0,cr=0,cu=9,mis=0,r=1,dep=1,og=1,plh=2339878963,tim=9337789531
+CLOSE #2362771097936:c=1,e=1,dep=1,type=3,tim=9337789597
+XCTEND rlbk=0, rd_only=0, tim=9337789632
+EXEC #2362771119552:c=81,e=81,p=0,cr=0,cu=1,mis=0,r=0,dep=1,og=0,plh=0,tim=9337789706
+CLOSE #2362771119552:c=0,e=0,dep=1,type=3,tim=9337789737
+EXEC #2362772182944:c=459460,e=478504,p=780,cr=792,cu=51647,mis=0,r=50785,dep=0,og=1,plh=878749952,tim=9337789762
+STAT #2362772182944 id=1 cnt=0 pid=0 pos=1 obj=75723 op='UPDATE  PLAYER_SEASON_STATS (cr=791 pr=780 pw=0 str=1 time=477564 us)'
+STAT #2362772182944 id=2 cnt=50785 pid=1 pos=1 obj=75723 op='TABLE ACCESS FULL PLAYER_SEASON_STATS (cr=789 pr=779 pw=0 str=1 time=17827 us cost=239 size=152355 card=50785)'
+WAIT #2362772182944: nam='log file sync' ela= 488 buffer#=6129 sync scn=11090722 p3=0 obj#=-1 tim=9337791785
+WAIT #2362772182944: nam='SQL*Net message to client' ela= 3 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337791949
+WAIT #2362772182944: nam='SQL*Net message from client' ela= 932 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337792936
+PARSE #2363094284360:c=44,e=45,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9337793131
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337793386
+EXEC #2363094284360:c=172,e=171,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9337793436
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 34436 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337827941
+CLOSE #2363094284360:c=0,e=21,dep=0,type=3,tim=9337828073
+CLOSE #2362772182944:c=0,e=7,dep=0,type=0,tim=9337828106
+=====================
+PARSING IN CURSOR #2362772182944 len=115 dep=0 uid=109 oct=3 lid=109 tim=9337828467 hv=3751580151 ad='7ff6f0ca8530' sqlid='7nhfxxvgtt4gr'
+select owner,object_name from all_objects
+where object_type in ('TABLE','VIEW','SYNONYM')
+and object_name in (:1 )
+
+END OF STMT
+PARSE #2362772182944:c=11445,e=311,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=9337828467
+WAIT #2362772182944: nam='PGA memory operation' ela= 12 p1=65536 p2=1 p3=0 obj#=-1 tim=9337838271
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337838669
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337839403
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337839849
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337840440
+WAIT #2362772182944: nam='PGA memory operation' ela= 13 p1=65536 p2=1 p3=0 obj#=-1 tim=9337840926
+WAIT #2362772182944: nam='PGA memory operation' ela= 13 p1=65536 p2=1 p3=0 obj#=-1 tim=9337841848
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337842185
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337842364
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337842663
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337843057
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337843662
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337844765
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337845027
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337845253
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337845514
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337845771
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337846004
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337846947
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337847177
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337847403
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337847639
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337847992
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337848536
+WAIT #2362772182944: nam='PGA memory operation' ela= 11 p1=65536 p2=1 p3=0 obj#=-1 tim=9337849849
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337850714
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337851414
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337851771
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337852068
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337852250
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337852446
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337852661
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337852857
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337853069
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337853290
+WAIT #2362772182944: nam='PGA memory operation' ela= 12 p1=65536 p2=1 p3=0 obj#=-1 tim=9337854102
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337854395
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337854615
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337854831
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337855069
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337855957
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337856148
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337856317
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337856484
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337856693
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337857089
+WAIT #2362772182944: nam='PGA memory operation' ela= 10 p1=65536 p2=1 p3=0 obj#=-1 tim=9337857409
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337857817
+WAIT #2362772182944: nam='PGA memory operation' ela= 13 p1=65536 p2=1 p3=0 obj#=-1 tim=9337860694
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337861221
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337861727
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337862292
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337862576
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337862886
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337863132
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337863274
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337863706
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337864055
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337864670
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337865030
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337865222
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337865359
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337865528
+WAIT #2362772182944: nam='PGA memory operation' ela= 15 p1=65536 p2=1 p3=0 obj#=-1 tim=9337867581
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337868010
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337868601
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337868876
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337869375
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337869852
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337870260
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337870599
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337870766
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337871007
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337871292
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=65536 p2=1 p3=0 obj#=-1 tim=9337871925
+WAIT #2362772182944: nam='PGA memory operation' ela= 9 p1=65536 p2=1 p3=0 obj#=-1 tim=9337872911
+WAIT #2362772182944: nam='PGA memory operation' ela= 14 p1=65536 p2=1 p3=0 obj#=-1 tim=9337875730
+WAIT #2362772182944: nam='PGA memory operation' ela= 9 p1=65536 p2=1 p3=0 obj#=-1 tim=9337877069
+WAIT #2362772182944: nam='PGA memory operation' ela= 14 p1=65536 p2=1 p3=0 obj#=-1 tim=9337882794
+WAIT #2362772182944: nam='PGA memory operation' ela= 13 p1=65536 p2=1 p3=0 obj#=-1 tim=9337884383
+WAIT #2362772182944: nam='PGA memory operation' ela= 19 p1=65536 p2=1 p3=0 obj#=-1 tim=9337894259
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=65536 p2=1 p3=0 obj#=-1 tim=9337894552
+WAIT #2362772182944: nam='PGA memory operation' ela= 6 p1=65536 p2=1 p3=0 obj#=-1 tim=9337894930
+WAIT #2362772182944: nam='PGA memory operation' ela= 5 p1=65536 p2=1 p3=0 obj#=-1 tim=9337895170
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=131072 p2=1 p3=0 obj#=-1 tim=9337896975
+WAIT #2362772182944: nam='PGA memory operation' ela= 12 p1=131072 p2=1 p3=0 obj#=-1 tim=9337901233
+WAIT #2362772182944: nam='PGA memory operation' ela= 10 p1=131072 p2=1 p3=0 obj#=-1 tim=9337902237
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=131072 p2=1 p3=0 obj#=-1 tim=9337902552
+WAIT #2362772182944: nam='PGA memory operation' ela= 7 p1=131072 p2=1 p3=0 obj#=-1 tim=9337903062
+WAIT #2362772182944: nam='PGA memory operation' ela= 10 p1=131072 p2=1 p3=0 obj#=-1 tim=9337903575
+WAIT #2362772182944: nam='PGA memory operation' ela= 10 p1=131072 p2=1 p3=0 obj#=-1 tim=9337904181
+WAIT #2362772182944: nam='PGA memory operation' ela= 11 p1=131072 p2=1 p3=0 obj#=-1 tim=9337907925
+WAIT #2362772182944: nam='PGA memory operation' ela= 10 p1=131072 p2=1 p3=0 obj#=-1 tim=9337908668
+WAIT #2362772182944: nam='PGA memory operation' ela= 8 p1=131072 p2=1 p3=0 obj#=-1 tim=9337910127
+=====================
+PARSING IN CURSOR #2362771506768 len=97 dep=1 uid=0 oct=3 lid=0 tim=9337911060 hv=791757000 ad='7ff700b8ae10' sqlid='87gaftwrm2h68'
+select o.owner#,o.name,o.namespace,o.remoteowner,o.linkname,o.subname from obj$ o where o.obj#=:1
+END OF STMT
+EXEC #2362771506768:c=29,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911059
+FETCH #2362771506768:c=16,e=15,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911172
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337911207
+EXEC #2362771506768:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911261
+FETCH #2362771506768:c=7,e=7,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911290
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337911327
+EXEC #2362771506768:c=11,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911404
+FETCH #2362771506768:c=5,e=5,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911430
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337911453
+EXEC #2362771506768:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911503
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911527
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337911549
+EXEC #2362771506768:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911618
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911643
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337911665
+EXEC #2362771506768:c=10,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911701
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911725
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337911746
+EXEC #2362771506768:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911786
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911809
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337911830
+EXEC #2362771506768:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911896
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911920
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337911946
+EXEC #2362771506768:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337911994
+FETCH #2362771506768:c=4,e=3,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912016
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337912038
+EXEC #2362771506768:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912089
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912112
+CLOSE #2362771506768:c=1,e=1,dep=1,type=3,tim=9337912134
+EXEC #2362771506768:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912172
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912195
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337912216
+EXEC #2362771506768:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912256
+FETCH #2362771506768:c=3,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912278
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337912311
+EXEC #2362771506768:c=10,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912363
+FETCH #2362771506768:c=4,e=4,p=0,cr=2,cu=0,mis=0,r=0,dep=1,og=4,plh=1072382624,tim=9337912387
+CLOSE #2362771506768:c=0,e=0,dep=1,type=3,tim=9337912408
+EXEC #2362772182944:c=84639,e=84444,p=0,cr=56,cu=0,mis=1,r=0,dep=0,og=1,plh=3861734465,tim=9337912996
+WAIT #2362772182944: nam='SQL*Net message to client' ela= 4 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337913100
+FETCH #2362772182944:c=280,e=280,p=0,cr=30,cu=0,mis=0,r=1,dep=0,og=1,plh=3861734465,tim=9337913411
+STAT #2362772182944 id=1 cnt=0 pid=0 pos=1 obj=1268 op='TABLE ACCESS BY INDEX ROWID SUM$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=26 card=1)'
+STAT #2362772182944 id=2 cnt=0 pid=1 pos=1 obj=1273 op='INDEX UNIQUE SCAN I_SUM$_1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=3 cnt=1 pid=0 pos=1 obj=4879 op='VIEW  ALL_OBJECTS (cr=30 pr=0 pw=0 str=1 time=292 us cost=30 size=145 card=1)'
+STAT #2362772182944 id=4 cnt=1 pid=3 pos=1 obj=0 op='FILTER  (cr=30 pr=0 pw=0 str=1 time=289 us)'
+STAT #2362772182944 id=5 cnt=1 pid=4 pos=1 obj=0 op='FILTER  (cr=30 pr=0 pw=0 str=1 time=281 us)'
+STAT #2362772182944 id=6 cnt=1 pid=5 pos=1 obj=0 op='HASH JOIN  (cr=30 pr=0 pw=0 str=1 time=279 us cost=30 size=162 card=1)'
+STAT #2362772182944 id=7 cnt=1 pid=6 pos=1 obj=0 op='NESTED LOOPS  (cr=30 pr=0 pw=0 str=1 time=268 us cost=30 size=162 card=1)'
+STAT #2362772182944 id=8 cnt=1 pid=7 pos=1 obj=0 op='STATISTICS COLLECTOR  (cr=28 pr=0 pw=0 str=1 time=251 us)'
+STAT #2362772182944 id=9 cnt=1 pid=8 pos=1 obj=0 op='HASH JOIN  (cr=28 pr=0 pw=0 str=1 time=240 us cost=29 size=144 card=1)'
+STAT #2362772182944 id=10 cnt=1 pid=9 pos=1 obj=0 op='NESTED LOOPS  (cr=28 pr=0 pw=0 str=1 time=234 us cost=29 size=144 card=1)'
+STAT #2362772182944 id=11 cnt=1 pid=10 pos=1 obj=0 op='STATISTICS COLLECTOR  (cr=27 pr=0 pw=0 str=1 time=226 us)'
+STAT #2362772182944 id=12 cnt=1 pid=11 pos=1 obj=18 op='TABLE ACCESS BY INDEX ROWID BATCHED OBJ$ (cr=27 pr=0 pw=0 str=1 time=205 us cost=28 size=119 card=1)'
+STAT #2362772182944 id=13 cnt=1 pid=12 pos=1 obj=37 op='INDEX SKIP SCAN I_OBJ2 (cr=26 pr=0 pw=0 str=1 time=198 us cost=27 size=0 card=1)'
+STAT #2362772182944 id=14 cnt=1 pid=10 pos=2 obj=47 op='INDEX RANGE SCAN I_USER2 (cr=1 pr=0 pw=0 str=1 time=7 us cost=1 size=25 card=1)'
+STAT #2362772182944 id=15 cnt=0 pid=9 pos=2 obj=47 op='INDEX FULL SCAN I_USER2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=25 card=1)'
+STAT #2362772182944 id=16 cnt=1 pid=7 pos=2 obj=22 op='TABLE ACCESS CLUSTER USER$ (cr=2 pr=0 pw=0 str=1 time=16 us cost=1 size=18 card=1)'
+STAT #2362772182944 id=17 cnt=1 pid=16 pos=1 obj=11 op='INDEX UNIQUE SCAN I_USER# (cr=1 pr=0 pw=0 str=1 time=5 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=18 cnt=0 pid=6 pos=2 obj=22 op='TABLE ACCESS FULL USER$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=18 card=1)'
+STAT #2362772182944 id=19 cnt=0 pid=4 pos=2 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=4 size=32 card=1)'
+STAT #2362772182944 id=20 cnt=0 pid=19 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=23 card=1)'
+STAT #2362772182944 id=21 cnt=0 pid=20 pos=1 obj=19 op='TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=10 card=1)'
+STAT #2362772182944 id=22 cnt=0 pid=21 pos=1 obj=41 op='INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=1)'
+STAT #2362772182944 id=23 cnt=0 pid=20 pos=2 obj=4 op='TABLE ACCESS CLUSTER TAB$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=13 card=1)'
+STAT #2362772182944 id=24 cnt=0 pid=19 pos=2 obj=36 op='INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+STAT #2362772182944 id=25 cnt=0 pid=4 pos=3 obj=4 op='TABLE ACCESS CLUSTER TAB$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=13 card=1)'
+STAT #2362772182944 id=26 cnt=0 pid=25 pos=1 obj=3 op='INDEX UNIQUE SCAN I_OBJ# (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=1)'
+STAT #2362772182944 id=27 cnt=0 pid=4 pos=4 obj=100 op='TABLE ACCESS BY INDEX ROWID SEQ$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=8 card=1)'
+STAT #2362772182944 id=28 cnt=0 pid=27 pos=1 obj=105 op='INDEX UNIQUE SCAN I_SEQ1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=29 cnt=0 pid=4 pos=5 obj=19 op='TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=8 card=1)'
+STAT #2362772182944 id=30 cnt=0 pid=29 pos=1 obj=41 op='INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=1)'
+STAT #2362772182944 id=31 cnt=0 pid=4 pos=6 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=18 card=1)'
+STAT #2362772182944 id=32 cnt=0 pid=31 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=33 cnt=0 pid=31 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=34 cnt=0 pid=4 pos=7 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=25 card=1)'
+STAT #2362772182944 id=35 cnt=0 pid=34 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=19 card=1)'
+STAT #2362772182944 id=36 cnt=0 pid=35 pos=1 obj=19 op='TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=10 card=1)'
+STAT #2362772182944 id=37 cnt=0 pid=36 pos=1 obj=41 op='INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=1)'
+STAT #2362772182944 id=38 cnt=0 pid=35 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+STAT #2362772182944 id=39 cnt=0 pid=34 pos=2 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=40 cnt=0 pid=4 pos=8 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=18 card=1)'
+STAT #2362772182944 id=41 cnt=0 pid=40 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=42 cnt=0 pid=40 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=43 cnt=0 pid=4 pos=9 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=18 card=1)'
+STAT #2362772182944 id=44 cnt=0 pid=43 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=45 cnt=0 pid=43 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=46 cnt=0 pid=4 pos=10 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=28 card=1)'
+STAT #2362772182944 id=47 cnt=0 pid=46 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=22 card=1)'
+STAT #2362772182944 id=48 cnt=0 pid=47 pos=1 obj=833 op='TABLE ACCESS BY INDEX ROWID TABPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=10 card=1)'
+STAT #2362772182944 id=49 cnt=0 pid=48 pos=1 obj=837 op='INDEX UNIQUE SCAN I_TABPART_OBJ$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=50 cnt=0 pid=47 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=51 cnt=0 pid=46 pos=2 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=52 cnt=0 pid=4 pos=11 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=28 card=1)'
+STAT #2362772182944 id=53 cnt=0 pid=52 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=22 card=1)'
+STAT #2362772182944 id=54 cnt=0 pid=53 pos=1 obj=855 op='TABLE ACCESS BY INDEX ROWID TABCOMPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=10 card=1)'
+STAT #2362772182944 id=55 cnt=0 pid=54 pos=1 obj=859 op='INDEX UNIQUE SCAN I_TABCOMPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=56 cnt=0 pid=53 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=57 cnt=0 pid=52 pos=2 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=58 cnt=0 pid=4 pos=12 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=82 card=1)'
+STAT #2362772182944 id=59 cnt=0 pid=58 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=82 card=3)'
+STAT #2362772182944 id=60 cnt=0 pid=59 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=5 size=72 card=1)'
+STAT #2362772182944 id=61 cnt=0 pid=60 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=4 size=60 card=1)'
+STAT #2362772182944 id=62 cnt=0 pid=61 pos=1 obj=0 op='MERGE JOIN CARTESIAN (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=56 card=1)'
+STAT #2362772182944 id=63 cnt=0 pid=62 pos=1 obj=40 op='INDEX RANGE SCAN I_OBJ5 (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=50 card=1)'
+STAT #2362772182944 id=64 cnt=0 pid=62 pos=2 obj=0 op='BUFFER SORT (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=65 cnt=0 pid=64 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=66 cnt=0 pid=61 pos=2 obj=47 op='INDEX RANGE SCAN I_USER2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=4 card=1)'
+STAT #2362772182944 id=67 cnt=0 pid=60 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=68 cnt=0 pid=59 pos=2 obj=85 op='INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=3)'
+STAT #2362772182944 id=69 cnt=0 pid=58 pos=2 obj=83 op='TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=10 card=1)'
+STAT #2362772182944 id=70 cnt=0 pid=4 pos=13 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=82 card=1)'
+STAT #2362772182944 id=71 cnt=0 pid=70 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=82 card=3)'
+STAT #2362772182944 id=72 cnt=0 pid=71 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=5 size=72 card=1)'
+STAT #2362772182944 id=73 cnt=0 pid=72 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=4 size=60 card=1)'
+STAT #2362772182944 id=74 cnt=0 pid=73 pos=1 obj=0 op='MERGE JOIN CARTESIAN (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=56 card=1)'
+STAT #2362772182944 id=75 cnt=0 pid=74 pos=1 obj=40 op='INDEX RANGE SCAN I_OBJ5 (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=50 card=1)'
+STAT #2362772182944 id=76 cnt=0 pid=74 pos=2 obj=0 op='BUFFER SORT (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=77 cnt=0 pid=76 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=78 cnt=0 pid=73 pos=2 obj=47 op='INDEX RANGE SCAN I_USER2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=4 card=1)'
+STAT #2362772182944 id=79 cnt=0 pid=72 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=80 cnt=0 pid=71 pos=2 obj=85 op='INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=3)'
+STAT #2362772182944 id=81 cnt=0 pid=70 pos=2 obj=83 op='TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=10 card=1)'
+STAT #2362772182944 id=82 cnt=0 pid=4 pos=14 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=32 card=1)'
+STAT #2362772182944 id=83 cnt=0 pid=82 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=26 card=1)'
+STAT #2362772182944 id=84 cnt=0 pid=83 pos=1 obj=294 op='TABLE ACCESS BY INDEX ROWID TRIGGER$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=14 card=1)'
+STAT #2362772182944 id=85 cnt=0 pid=84 pos=1 obj=297 op='INDEX UNIQUE SCAN I_TRIGGER2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=86 cnt=0 pid=83 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=87 cnt=0 pid=82 pos=2 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=88 cnt=0 pid=4 pos=15 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=38 card=1)'
+STAT #2362772182944 id=89 cnt=0 pid=88 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=3 size=32 card=1)'
+STAT #2362772182944 id=90 cnt=0 pid=89 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=20 card=1)'
+STAT #2362772182944 id=91 cnt=0 pid=90 pos=1 obj=845 op='TABLE ACCESS BY INDEX ROWID TABSUBPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=10 card=1)'
+STAT #2362772182944 id=92 cnt=0 pid=91 pos=1 obj=849 op='INDEX UNIQUE SCAN I_TABSUBPART$_OBJ$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=93 cnt=0 pid=90 pos=2 obj=855 op='TABLE ACCESS BY INDEX ROWID TABCOMPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=10 card=1)'
+STAT #2362772182944 id=94 cnt=0 pid=93 pos=1 obj=859 op='INDEX UNIQUE SCAN I_TABCOMPART$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #2362772182944 id=95 cnt=0 pid=89 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=96 cnt=0 pid=88 pos=2 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=97 cnt=0 pid=4 pos=16 obj=0 op='VIEW  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=13 card=1)'
+STAT #2362772182944 id=98 cnt=0 pid=97 pos=1 obj=0 op='FAST DUAL  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=0 card=1)'
+STAT #2362772182944 id=99 cnt=0 pid=4 pos=17 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=18 card=1)'
+STAT #2362772182944 id=100 cnt=0 pid=99 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=101 cnt=0 pid=99 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=102 cnt=0 pid=4 pos=19 obj=0 op='HASH JOIN  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=15 card=1)'
+STAT #2362772182944 id=103 cnt=0 pid=102 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=15 card=1)'
+STAT #2362772182944 id=104 cnt=0 pid=103 pos=1 obj=0 op='STATISTICS COLLECTOR  (cr=0 pr=0 pw=0 str=0 time=0 us)'
+STAT #2362772182944 id=105 cnt=0 pid=104 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=106 cnt=0 pid=103 pos=2 obj=63 op='INDEX RANGE SCAN I_OBJAUTH2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+STAT #2362772182944 id=107 cnt=0 pid=102 pos=2 obj=62 op='INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+STAT #2362772182944 id=108 cnt=0 pid=4 pos=2 obj=0 op='VIEW  (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=16 card=1)'
+STAT #2362772182944 id=109 cnt=0 pid=108 pos=1 obj=0 op='SORT GROUP BY NOSORT (cr=0 pr=0 pw=0 str=0 time=0 us cost=7 size=35 card=1)'
+STAT #2362772182944 id=110 cnt=0 pid=109 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=5 size=35 card=1)'
+STAT #2362772182944 id=111 cnt=0 pid=110 pos=1 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=69 card=3)'
+STAT #2362772182944 id=112 cnt=0 pid=111 pos=1 obj=1251 op='INDEX UNIQUE SCAN I_OLAP_CUBES$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=13 card=1)'
+STAT #2362772182944 id=113 cnt=0 pid=111 pos=2 obj=83 op='TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=30 card=3)'
+STAT #2362772182944 id=114 cnt=0 pid=113 pos=1 obj=85 op='INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=3)'
+STAT #2362772182944 id=115 cnt=0 pid=110 pos=2 obj=36 op='INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=12 card=1)'
+STAT #2362772182944 id=116 cnt=0 pid=4 pos=20 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=15 card=1)'
+STAT #2362772182944 id=117 cnt=0 pid=116 pos=1 obj=0 op='FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=12 card=2)'
+STAT #2362772182944 id=118 cnt=0 pid=116 pos=2 obj=63 op='INDEX RANGE SCAN I_OBJAUTH2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+STAT #2362772182944 id=119 cnt=0 pid=4 pos=21 obj=132 op='TABLE ACCESS BY INDEX ROWID BATCHED USER_EDITIONING$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=6 card=1)'
+STAT #2362772182944 id=120 cnt=0 pid=119 pos=1 obj=133 op='INDEX RANGE SCAN I_USER_EDITIONING (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=2)'
+STAT #2362772182944 id=121 cnt=0 pid=4 pos=22 obj=132 op='TABLE ACCESS BY INDEX ROWID BATCHED USER_EDITIONING$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=6 card=1)'
+STAT #2362772182944 id=122 cnt=0 pid=121 pos=1 obj=133 op='INDEX RANGE SCAN I_USER_EDITIONING (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=2)'
+STAT #2362772182944 id=123 cnt=0 pid=4 pos=23 obj=0 op='NESTED LOOPS  (cr=0 pr=0 pw=0 str=0 time=0 us cost=2 size=29 card=1)'
+STAT #2362772182944 id=124 cnt=0 pid=123 pos=1 obj=47 op='INDEX SKIP SCAN I_USER2 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=20 card=1)'
+STAT #2362772182944 id=125 cnt=0 pid=123 pos=2 obj=39 op='INDEX RANGE SCAN I_OBJ4 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=9 card=1)'
+WAIT #2362772182944: nam='PGA memory operation' ela= 975 p1=0 p2=0 p3=0 obj#=-1 tim=9337921169
+WAIT #2362772182944: nam='SQL*Net message from client' ela= 38856 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9337960075
+CLOSE #2362772182944:c=0,e=50,dep=0,type=0,tim=9337960217
+XCTEND rlbk=1, rd_only=0, tim=9337960276
+WAIT #0: nam='log file sync' ela= 375 buffer#=12488 sync scn=11090739 p3=0 obj#=-1 tim=9338260730
+WAIT #0: nam='SQL*Net message to client' ela= 3 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338260851
+WAIT #0: nam='SQL*Net message from client' ela= 970 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338261859
+PARSE #2363094284360:c=35,e=35,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9338262014
+WAIT #2363094284360: nam='SQL*Net message to client' ela= 3 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338262152
+EXEC #2363094284360:c=133,e=133,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9338262184
+
+*** 2026-12-01T12:42:53.899318+02:00 (B_28865_AHMED_NBA_DB(5))
+WAIT #2363094284360: nam='SQL*Net message from client' ela= 24627 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338286858
+CLOSE #2363094284360:c=0,e=22,dep=0,type=3,tim=9338287001
+=====================
+PARSING IN CURSOR #2362772182944 len=91 dep=0 uid=109 oct=47 lid=109 tim=9338287092 hv=3642869320 ad='7ff6f0c9aa10' sqlid='2ygnt73ck3jk8'
+begin
+dbms_utility.expand_sql_text
+( input_sql_text => :sql,
+output_sql_text => :x );
+end;
+
+END OF STMT
+PARSE #2362772182944:c=0,e=47,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9338287092
+=====================
+PARSING IN CURSOR #2362774415928 len=75 dep=1 uid=0 oct=3 lid=0 tim=9338288247 hv=3803139397 ad='7ff6f0c96850' sqlid='dcrvmtmjayma5'
+SELECT credential_type# FROM proxy_info$ WHERE client# = :1 AND proxy# = :2
+END OF STMT
+PARSE #2362774415928:c=0,e=240,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=9338288246
+EXEC #2362774415928:c=0,e=1031,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=2336291866,tim=9338289405
+FETCH #2362774415928:c=0,e=1,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2336291866,tim=9338289481
+STAT #2362774415928 id=1 cnt=0 pid=0 pos=1 obj=630 op='TABLE ACCESS BY INDEX ROWID PROXY_INFO$ (cr=0 pr=0 pw=0 str=1 time=2 us cost=0 size=39 card=1)'
+STAT #2362774415928 id=2 cnt=0 pid=1 pos=1 obj=631 op='INDEX UNIQUE SCAN I_PROXY_INFO$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+CLOSE #2362774415928:c=0,e=5,dep=1,type=0,tim=9338290357
+=====================
+PARSING IN CURSOR #2362771134704 len=316 dep=2 uid=0 oct=3 lid=0 tim=9338291603 hv=2851274006 ad='7ff700a0c328' sqlid='6h3cwmunz5z8q'
+select col#, grantee#, privilege#,max(mod(nvl(option$,0),2)), max(bitand(nvl(option$,0), 8) /8), max(bitand(nvl(option$,0), 16) /16), max(bitand(nvl(option$,0),64) /64), max(bitand(nvl(option$,0), 128) /128) from objauth$ where obj#=:1 and col# is not null group by privilege#, col#, grantee# order by col#, grantee#
+END OF STMT
+EXEC #2362771134704:c=0,e=138,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338291601
+FETCH #2362771134704:c=0,e=25,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338291761
+CLOSE #2362771134704:c=0,e=1,dep=2,type=3,tim=9338291801
+EXEC #2362771134704:c=0,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338291988
+FETCH #2362771134704:c=0,e=12,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338292028
+CLOSE #2362771134704:c=0,e=1,dep=2,type=3,tim=9338292059
+=====================
+PARSING IN CURSOR #2362770631624 len=141 dep=2 uid=0 oct=3 lid=0 tim=9338292123 hv=793605046 ad='7ff7009b9f48' sqlid='7nuw4xwrnuwxq'
+select col#,intcol#,toid,version#,packed,intcols,intcol#s,flags, synobj#, nvl(typidcol#, 0) from coltype$ where obj#=:1 order by intcol# desc
+END OF STMT
+EXEC #2362770631624:c=0,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1720483994,tim=9338292123
+FETCH #2362770631624:c=0,e=10,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=1720483994,tim=9338292205
+CLOSE #2362770631624:c=0,e=0,dep=2,type=3,tim=9338292229
+=====================
+PARSING IN CURSOR #2362772707728 len=117 dep=2 uid=0 oct=3 lid=0 tim=9338292270 hv=3141366592 ad='7ff7009a0b28' sqlid='9rfqm06xmuwu0'
+select intcol#, toid, version#, intcols, intcol#s, flags, synobj# from subcoltype$ where obj#=:1 order by intcol# asc
+END OF STMT
+EXEC #2362772707728:c=0,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=832500465,tim=9338292270
+FETCH #2362772707728:c=0,e=5,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=832500465,tim=9338292346
+CLOSE #2362772707728:c=0,e=1,dep=2,type=3,tim=9338292369
+=====================
+PARSING IN CURSOR #2362774129000 len=71 dep=2 uid=0 oct=3 lid=0 tim=9338292463 hv=2470471216 ad='7ff700998a28' sqlid='f3g84j69n0tjh'
+select col#,intcol#,ntab# from ntab$ where obj#=:1 order by intcol# asc
+END OF STMT
+EXEC #2362774129000:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=914792125,tim=9338292462
+FETCH #2362774129000:c=0,e=5,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=914792125,tim=9338292542
+CLOSE #2362774129000:c=0,e=1,dep=2,type=3,tim=9338292566
+=====================
+PARSING IN CURSOR #2362774415928 len=201 dep=2 uid=0 oct=3 lid=0 tim=9338293001 hv=95387876 ad='7ff70098bc78' sqlid='8fkf44w2uz074'
+select l.col#, l.intcol#, l.lobj#, l.ind#, l.ts#, l.file#, l.block#, l.chunk, l.pctversion$, l.flags, l.property, l.retention, l.freepools, l.maxinl from lob$ l where l.obj# = :1 order by l.intcol# asc
+END OF STMT
+PARSE #2362774415928:c=0,e=414,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=9338293001
+EXEC #2362774415928:c=0,e=1573,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=2819763574,tim=9338294675
+FETCH #2362774415928:c=0,e=24,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=2819763574,tim=9338294794
+STAT #2362774415928 id=1 cnt=0 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=2 pr=0 pw=0 str=1 time=33 us cost=3 size=108 card=2)'
+STAT #2362774415928 id=2 cnt=0 pid=1 pos=1 obj=109 op='TABLE ACCESS CLUSTER LOB$ (cr=2 pr=0 pw=0 str=1 time=17 us cost=2 size=108 card=2)'
+STAT #2362774415928 id=3 cnt=0 pid=2 pos=1 obj=3 op='INDEX UNIQUE SCAN I_OBJ# (cr=2 pr=0 pw=0 str=1 time=13 us cost=1 size=0 card=1)'
+CLOSE #2362774415928:c=0,e=7,dep=2,type=0,tim=9338295150
+=====================
+PARSING IN CURSOR #2362772705728 len=90 dep=2 uid=0 oct=3 lid=0 tim=9338295216 hv=673844243 ad='7ff700970d38' sqlid='9g485acn2n30m'
+select col#,intcol#,reftyp,stabid,expctoid from refcon$ where obj#=:1 order by intcol# asc
+END OF STMT
+EXEC #2362772705728:c=0,e=24,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3483575214,tim=9338295215
+FETCH #2362772705728:c=0,e=9,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=3483575214,tim=9338295309
+CLOSE #2362772705728:c=0,e=0,dep=2,type=3,tim=9338295336
+=====================
+PARSING IN CURSOR #2363094294760 len=86 dep=2 uid=0 oct=3 lid=0 tim=9338295380 hv=2195287067 ad='7ff700969498' sqlid='32bhha21dkv0v'
+select col#,intcol#,charsetid,charsetform from col$ where obj#=:1 order by intcol# asc
+END OF STMT
+EXEC #2363094294760:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=9338295379
+FETCH #2363094294760:c=0,e=10,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=9338295459
+CLOSE #2363094294760:c=0,e=0,dep=2,type=3,tim=9338295484
+=====================
+PARSING IN CURSOR #2363124744744 len=119 dep=2 uid=0 oct=3 lid=0 tim=9338295527 hv=166324347 ad='7ff700961728' sqlid='0fr8zhn4ymu3v'
+select intcol#,type,flags,lobcol,objcol,extracol,schemaoid,  elemnum from opqtype$ where obj# = :1 order by intcol# asc
+END OF STMT
+EXEC #2363124744744:c=0,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1231101765,tim=9338295527
+FETCH #2363124744744:c=0,e=5,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=1231101765,tim=9338295600
+CLOSE #2363124744744:c=0,e=1,dep=2,type=3,tim=9338295622
+EXEC #2362771134704:c=0,e=25,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338295778
+FETCH #2362771134704:c=0,e=16,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=2968095032,tim=9338295818
+CLOSE #2362771134704:c=0,e=1,dep=2,type=3,tim=9338295845
+EXEC #2362770631624:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1720483994,tim=9338295894
+FETCH #2362770631624:c=0,e=7,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=1720483994,tim=9338295924
+CLOSE #2362770631624:c=0,e=0,dep=2,type=3,tim=9338295947
+EXEC #2362772707728:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=832500465,tim=9338295987
+FETCH #2362772707728:c=0,e=6,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=832500465,tim=9338296017
+CLOSE #2362772707728:c=0,e=0,dep=2,type=3,tim=9338296039
+EXEC #2362774129000:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=914792125,tim=9338296074
+FETCH #2362774129000:c=0,e=5,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=914792125,tim=9338296102
+CLOSE #2362774129000:c=0,e=0,dep=2,type=3,tim=9338296123
+=====================
+PARSING IN CURSOR #2362774415928 len=201 dep=2 uid=0 oct=3 lid=0 tim=9338296171 hv=95387876 ad='7ff70098bc78' sqlid='8fkf44w2uz074'
+select l.col#, l.intcol#, l.lobj#, l.ind#, l.ts#, l.file#, l.block#, l.chunk, l.pctversion$, l.flags, l.property, l.retention, l.freepools, l.maxinl from lob$ l where l.obj# = :1 order by l.intcol# asc
+END OF STMT
+PARSE #2362774415928:c=0,e=27,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2819763574,tim=9338296171
+EXEC #2362774415928:c=0,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2819763574,tim=9338296275
+FETCH #2362774415928:c=0,e=8,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=2819763574,tim=9338296317
+STAT #2362774415928 id=1 cnt=0 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=2 pr=0 pw=0 str=1 time=10 us cost=3 size=108 card=2)'
+STAT #2362774415928 id=2 cnt=0 pid=1 pos=1 obj=109 op='TABLE ACCESS CLUSTER LOB$ (cr=2 pr=0 pw=0 str=1 time=5 us cost=2 size=108 card=2)'
+STAT #2362774415928 id=3 cnt=0 pid=2 pos=1 obj=3 op='INDEX UNIQUE SCAN I_OBJ# (cr=2 pr=0 pw=0 str=1 time=3 us cost=1 size=0 card=1)'
+CLOSE #2362774415928:c=0,e=5,dep=2,type=0,tim=9338296514
+EXEC #2362772705728:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3483575214,tim=9338296564
+FETCH #2362772705728:c=0,e=6,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=3483575214,tim=9338296595
+CLOSE #2362772705728:c=0,e=1,dep=2,type=3,tim=9338296621
+EXEC #2363094294760:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=9338296662
+FETCH #2363094294760:c=0,e=10,p=0,cr=2,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=9338296704
+CLOSE #2363094294760:c=0,e=1,dep=2,type=3,tim=9338296735
+EXEC #2363124744744:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1231101765,tim=9338296780
+FETCH #2363124744744:c=0,e=4,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=1231101765,tim=9338296807
+CLOSE #2363124744744:c=0,e=1,dep=2,type=3,tim=9338296830
+=====================
+PARSE ERROR #2362774411704:len=105 dep=1 uid=109 oct=3 lid=109 tim=9338297189 err=10980
+/* SQL Analyze(142,0) */ SELECT value AS trace_file_1 FROM v$diag_info WHERE name = 'Default Trace File'
+CLOSE #2362774411704:c=4,e=4,dep=1,type=0,tim=9338297490
+WAIT #2362772182944: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338297579
+EXEC #2362772182944:c=13940,e=10439,p=0,cr=34,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9338297624
+WAIT #2362772182944: nam='SQL*Net message from client' ela= 758 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338298449
+LOBPGSIZE: type=TEMPORARY LOB,bytes=32600,c=10,e=11,p=0,cr=0,cu=0,tim=9338299579
+WAIT #0: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338300521
+WAIT #0: nam='SQL*Net message from client' ela= 231 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338300791
+WAIT #0: nam='SQL*Net message to client' ela= 2 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338300859
+LOBREAD: type=TEMPORARY LOB,bytes=617,c=44,e=44,p=0,cr=0,cu=0,tim=9338300893
+WAIT #0: nam='SQL*Net message from client' ela= 11058 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=9338312021
+=====================
+PARSING IN CURSOR #2363005155952 len=46 dep=0 uid=109 oct=47 lid=109 tim=9338312306 hv=2286357496 ad='7ff6ed88af58' sqlid='dv2mxxu44f2zs'
+BEGIN DBMS_MONITOR.SESSION_TRACE_DISABLE; END;
+END OF STMT
+PARSE #2363005155952:c=0,e=159,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=9338312305
+EXEC #2363005155952:c=0,e=365,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=9338312790

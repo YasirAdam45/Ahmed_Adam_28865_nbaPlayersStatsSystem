@@ -1,0 +1,337 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 1 13:10:07 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn2_large.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+The following statement encountered a error during parse:
+
+/* SQL Analyze(142,0) */ SELECT value AS trace_file_1 FROM v$diag_info WHERE name = 'Default Trace File'
+
+Error encountered: ORA-10980
+********************************************************************************
+
+SQL ID: 6w65783uud64h Plan Hash: 0
+
+BEGIN DBMS_MONITOR.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 0t4fpr2h33m8r Plan Hash: 878749952
+
+UPDATE player_season_stats SET games_played = games_played
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.45       0.47        780        791      51637       50785
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.45       0.47        780        791      51637       50785
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  PLAYER_SEASON_STATS (cr=791 pr=780 pw=0 time=477564 us starts=1)
+     50785      50785      50785   TABLE ACCESS FULL PLAYER_SEASON_STATS (cr=789 pr=779 pw=0 time=17827 us starts=1 cost=239 size=152355 card=50785)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  db file scattered read                         28        0.00          0.02
+  db file sequential read                         3        0.00          0.00
+  log file sync                                   1        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+select owner,object_name from all_objects
+where object_type in ('TABLE','VIEW','SYNONYM')
+and object_name in (:1 )
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.00          0          0          0           0
+Execute      1      0.08       0.08          0         30          0           0
+Fetch        1      0.00       0.00          0         30          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.09       0.08          0         60          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  TABLE ACCESS BY INDEX ROWID SUM$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=26 card=1)
+         0          0          0   INDEX UNIQUE SCAN I_SUM$_1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 1273)
+         1          1          1  VIEW  ALL_OBJECTS (cr=30 pr=0 pw=0 time=292 us starts=1 cost=30 size=145 card=1)
+         1          1          1   FILTER  (cr=30 pr=0 pw=0 time=289 us starts=1)
+         1          1          1    FILTER  (cr=30 pr=0 pw=0 time=281 us starts=1)
+         1          1          1     HASH JOIN  (cr=30 pr=0 pw=0 time=279 us starts=1 cost=30 size=162 card=1)
+         1          1          1      NESTED LOOPS  (cr=30 pr=0 pw=0 time=268 us starts=1 cost=30 size=162 card=1)
+         1          1          1       STATISTICS COLLECTOR  (cr=28 pr=0 pw=0 time=251 us starts=1)
+         1          1          1        HASH JOIN  (cr=28 pr=0 pw=0 time=240 us starts=1 cost=29 size=144 card=1)
+         1          1          1         NESTED LOOPS  (cr=28 pr=0 pw=0 time=234 us starts=1 cost=29 size=144 card=1)
+         1          1          1          STATISTICS COLLECTOR  (cr=27 pr=0 pw=0 time=226 us starts=1)
+         1          1          1           TABLE ACCESS BY INDEX ROWID BATCHED OBJ$ (cr=27 pr=0 pw=0 time=205 us starts=1 cost=28 size=119 card=1)
+         1          1          1            INDEX SKIP SCAN I_OBJ2 (cr=26 pr=0 pw=0 time=198 us starts=1 cost=27 size=0 card=1)(object id 37)
+         1          1          1          INDEX RANGE SCAN I_USER2 (cr=1 pr=0 pw=0 time=7 us starts=1 cost=1 size=25 card=1)(object id 47)
+         0          0          0         INDEX FULL SCAN I_USER2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=25 card=1)(object id 47)
+         1          1          1       TABLE ACCESS CLUSTER USER$ (cr=2 pr=0 pw=0 time=16 us starts=1 cost=1 size=18 card=1)
+         1          1          1        INDEX UNIQUE SCAN I_USER# (cr=1 pr=0 pw=0 time=5 us starts=1 cost=0 size=0 card=1)(object id 11)
+         0          0          0      TABLE ACCESS FULL USER$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=18 card=1)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=4 size=32 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=23 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=10 card=1)
+         0          0          0       INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 41)
+         0          0          0      TABLE ACCESS CLUSTER TAB$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=13 card=1)
+         0          0          0     INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 36)
+         0          0          0    TABLE ACCESS CLUSTER TAB$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=13 card=1)
+         0          0          0     INDEX UNIQUE SCAN I_OBJ# (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 3)
+         0          0          0    TABLE ACCESS BY INDEX ROWID SEQ$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=8 card=1)
+         0          0          0     INDEX UNIQUE SCAN I_SEQ1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 105)
+         0          0          0    TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=8 card=1)
+         0          0          0     INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 41)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=18 card=1)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=25 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=19 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID IND$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=10 card=1)
+         0          0          0       INDEX UNIQUE SCAN I_IND1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 41)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 62)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=18 card=1)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=18 card=1)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=28 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=22 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID TABPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=10 card=1)
+         0          0          0       INDEX UNIQUE SCAN I_TABPART_OBJ$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 837)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=28 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=22 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID TABCOMPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=10 card=1)
+         0          0          0       INDEX UNIQUE SCAN I_TABCOMPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 859)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=82 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=82 card=3)
+         0          0          0      NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=5 size=72 card=1)
+         0          0          0       NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=4 size=60 card=1)
+         0          0          0        MERGE JOIN CARTESIAN (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=56 card=1)
+         0          0          0         INDEX RANGE SCAN I_OBJ5 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=50 card=1)(object id 40)
+         0          0          0         BUFFER SORT (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0          FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0        INDEX RANGE SCAN I_USER2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=4 card=1)(object id 47)
+         0          0          0       INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0      INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=3)(object id 85)
+         0          0          0     TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=10 card=1)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=82 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=82 card=3)
+         0          0          0      NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=5 size=72 card=1)
+         0          0          0       NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=4 size=60 card=1)
+         0          0          0        MERGE JOIN CARTESIAN (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=56 card=1)
+         0          0          0         INDEX RANGE SCAN I_OBJ5 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=50 card=1)(object id 40)
+         0          0          0         BUFFER SORT (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0          FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0        INDEX RANGE SCAN I_USER2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=4 card=1)(object id 47)
+         0          0          0       INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0      INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=3)(object id 85)
+         0          0          0     TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=10 card=1)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=32 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=26 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID TRIGGER$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=14 card=1)
+         0          0          0       INDEX UNIQUE SCAN I_TRIGGER2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 297)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=38 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=32 card=1)
+         0          0          0      NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=20 card=1)
+         0          0          0       TABLE ACCESS BY INDEX ROWID TABSUBPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=10 card=1)
+         0          0          0        INDEX UNIQUE SCAN I_TABSUBPART$_OBJ$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 849)
+         0          0          0       TABLE ACCESS BY INDEX ROWID TABCOMPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=10 card=1)
+         0          0          0        INDEX UNIQUE SCAN I_TABCOMPART$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 859)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0    VIEW  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=13 card=1)
+         0          0          0     FAST DUAL  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=0 card=1)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=18 card=1)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 62)
+         0          0          0    HASH JOIN  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=15 card=1)
+         0          0          0     NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=15 card=1)
+         0          0          0      STATISTICS COLLECTOR  (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0       FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0      INDEX RANGE SCAN I_OBJAUTH2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 63)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 62)
+         0          0          0    VIEW  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=16 card=1)
+         0          0          0     SORT GROUP BY NOSORT (cr=0 pr=0 pw=0 time=0 us starts=0 cost=7 size=35 card=1)
+         0          0          0      NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=5 size=35 card=1)
+         0          0          0       NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=69 card=3)
+         0          0          0        INDEX UNIQUE SCAN I_OLAP_CUBES$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=13 card=1)(object id 1251)
+         0          0          0        TABLE ACCESS BY INDEX ROWID DEPENDENCY$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=30 card=3)
+         0          0          0         INDEX RANGE SCAN I_DEPENDENCY1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=3)(object id 85)
+         0          0          0       INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=12 card=1)(object id 36)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=15 card=1)
+         0          0          0     FIXED TABLE FULL X$KZSRO (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=12 card=2)
+         0          0          0     INDEX RANGE SCAN I_OBJAUTH2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 63)
+         0          0          0    TABLE ACCESS BY INDEX ROWID BATCHED USER_EDITIONING$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=6 card=1)
+         0          0          0     INDEX RANGE SCAN I_USER_EDITIONING (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=2)(object id 133)
+         0          0          0    TABLE ACCESS BY INDEX ROWID BATCHED USER_EDITIONING$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=6 card=1)
+         0          0          0     INDEX RANGE SCAN I_USER_EDITIONING (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=2)(object id 133)
+         0          0          0    NESTED LOOPS  (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=29 card=1)
+         0          0          0     INDEX SKIP SCAN I_USER2 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=20 card=1)(object id 47)
+         0          0          0     INDEX RANGE SCAN I_OBJ4 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=9 card=1)(object id 39)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                           95        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.03          0.03
+********************************************************************************
+
+begin
+dbms_utility.expand_sql_text
+( input_sql_text => :sql,
+output_sql_text => :x );
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.00          0          4          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.00          0          4          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: dv2mxxu44f2zs Plan Hash: 0
+
+BEGIN DBMS_MONITOR.SESSION_TRACE_DISABLE; END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.01       0.00          0          0          0           0
+Execute      5      0.55       0.56        780        825      51637       50788
+Fetch        1      0.00       0.00          0         30          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       10      0.56       0.57        780        855      51637       50789
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 1
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                      10        0.00          0.00
+  SQL*Net message from client                    10        0.03          0.11
+  db file scattered read                         28        0.00          0.02
+  db file sequential read                         3        0.00          0.00
+  log file sync                                   2        0.00          0.00
+  PGA memory operation                           95        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute     31      0.00       0.00          0          0          0           0
+Fetch       31      0.00       0.00          0         56          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       65      0.00       0.00          0         56          0           0
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 2
+
+    5  user  SQL statements in session.
+   11  internal SQL statements in session.
+   16  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\LENOVO\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1624_txn2_large.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+       5  user  SQL statements in trace file.
+      11  internal SQL statements in trace file.
+      16  SQL statements in trace file.
+      15  unique SQL statements in trace file.
+     524  lines in trace file.
+       1  elapsed seconds in trace file.
+
+
