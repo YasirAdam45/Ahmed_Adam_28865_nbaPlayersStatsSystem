@@ -203,6 +203,24 @@ Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
 - Test scripts : [tests/](tests/)
 - Evidence: [screenshots/](screenshots/)
 
+- ## Phase VI - Advanced Programming and Auditing
+
+**Rule:** INSERT, UPDATE and DELETE are denied on weekdays (Monday to Friday) and on public holidays listed in `HOLIDAYS`. Every attempt, allowed or denied, is written to `RULE_AUDIT_LOG` with the user, date and time, table, operation and result.
+
+| Item | Location |
+|---|---|
+| Holidays table, audit log, clock package, logging procedure, check function, simple triggers, compound trigger | `plsql/triggers/` (run 01 to 08 in order) |
+| Roles, users and grants | `plsql/triggers/08_security_roles_grants.sql` |
+| SQL injection demo (unsafe vs safe) | `plsql/security/sql_injection_demo.sql` |
+| Tests | `tests/phase6/` |
+| Audit queries | `queries/` |
+| SQL Trace and TKPROF | `trace/` (TKPROF files and `comparison.md`) |
+| Report | [docs/phase6_report.pdf](docs/phase6_report.pdf) |
+| Screenshots (show PDB name) | `screenshots/phase6/` |
+
+**Testing on a normal weekday:** `rule_clock_pkg.set_test_date(...)` sets a test date for the current session only, so weekend and holiday behaviour is tested without changing the system clock.
+
+
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
