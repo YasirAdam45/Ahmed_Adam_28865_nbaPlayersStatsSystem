@@ -103,7 +103,6 @@ Seven tables are built from the data and `STAT_AUDIT_LOG` is added in Phase IV (
 | Logical ERD (crow's-foot) | [`docs/design/erd.png`](docs/design/erd.png) |
 | Data dictionary | [`docs/design/data_dictionary.md`](docs/design/data_dictionary.md) |
 
-![Logical ERD](docs/design/erd.png)
 
 **Key findings from the data quality checks**
 
