@@ -69,3 +69,4 @@ Open http://localhost:8501. The variables only last for the terminal window wher
 | `ORA-00904` | A column name in `app.py` does not match the table; check with `DESC` |
 
 ## Screenshots (`innovation/screenshots/`)
+[Screenshots](docs/business_process/business_process_diagram.pdf)
