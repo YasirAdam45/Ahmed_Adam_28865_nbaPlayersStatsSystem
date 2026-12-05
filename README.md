@@ -14,10 +14,10 @@ Public NBA statistics are published as wide flat files in which player, team and
 
 **Specific objectives**
 
-1. Design and build eight related 3NF tables with enforced constraints.
+1. Design and build ten related 3NF tables with enforced constraints (eight core tables in Phase IV, plus `HOLIDAYS` and `RULE_AUDIT_LOG` in Phase VI).
 2. Calculate team winning percentage and player scoring efficiency with stored functions, and rank seasonal league leaders with a parameterized cursor.
-3. Block invalid stat lines with triggers and record every data change in an audit log.
-4. Provide a live Tableau dashboard connected to the Oracle database (innovation).
+3. Deny changes on weekdays and holidays and block invalid stat values with triggers, and record every attempt, allowed or denied, in audit logs.
+4. Provide a live Streamlit web app connected to the Oracle database (innovation).
 
 ## Data Source
 
@@ -34,24 +34,22 @@ Licence: CC0: Public Domain (permits educational and academic use). The data hol
 
 ## Innovation
 
-**Option:** User interface. **Tool:** Python + Streamlit (`oracledb`), connected live to the Oracle pluggable database.
+**Option:** User interface. **Tool:** Python + Streamlit (`python-oracledb`), connected live to the Oracle pluggable database. It is documented in the [innovation/](innovation/) folder.
 
-The app reads Oracle views (created in Phase IV) through a read-only database user. It is documented in the [innovation/](https://github.com/YasirAdam45/Ahmed_Adam_28865_nbaPlayersStatsSystem/blob/main/innovation) folder.
+| App page | What it shows or does | Oracle object used |
+|---|---|---|
+| Browse | Top scorers of a selected season and the league average points per game | `league_avg_ppg` |
+| Compare | 2 to 4 players compared across seasons (bar, line and scatter charts) | Season statistics |
+| Update | Corrects one statistic (points, rebounds, assists, steals or blocks) | `update_player_stat` |
+| Audit | ALLOWED and DENIED attempts | `RULE_AUDIT_LOG` |
 
-| App page | Oracle view | What it shows | Filters |
-|---|---|---|---|
-| Team performance | `vw_team_season_summary` | Wins, net rating, playoff and championship seasons per team | Season, era, conference, division |
-| Payroll vs wins | `vw_team_season_summary` | Whether higher payroll produces more wins | Season, era, team |
-| Season league leaders | `vw_season_leaders` | Top 10 scorers of the selected season | Season, position |
-| Player comparison | `vw_player_season_detail` | Points per 36 minutes, PER and win shares across seasons for chosen players | Player, team, season |
-
-Business rules stay in PL/SQL. Streamlit only displays data and calls procedures. New stat lines enter the database through `add_player_season_stat`, where the triggers validate every value and write the audit log. The live demo adds a stat line from the app's entry form, which calls the procedure, and shows the new row on the page.
+Business rules stay in PL/SQL. Streamlit only displays data and calls PL/SQL code, so it cannot bypass the Phase VI triggers. On a weekday an update is denied by the trigger and a DENIED row appears in `RULE_AUDIT_LOG`; the live demo shows this.
 
 **Documentation (`innovation/` folder):** what the app does, how to connect and run it, the Streamlit code, and screenshots.
 
 ## Planned Tables
 
-Seven tables are built from the data, and the eighth (the audit log) is created in Phase VI.
+Seven tables are built from the data and `STAT_AUDIT_LOG` is added in Phase IV (eight tables). Phase VI adds `HOLIDAYS` and `RULE_AUDIT_LOG`, giving ten tables.
 
 | Table | Purpose |
 |---|---|
@@ -62,26 +60,28 @@ Seven tables are built from the data, and the eighth (the audit log) is created 
 | `PLAYERS` | One row per real player, with an anonymized code and primary position |
 | `PLAYER_SEASON_STATS` | One stat line per player, season and team (junction table) |
 | `TEAM_SEASON_STATS` | One record per team and season (junction table) |
-| `STAT_AUDIT_LOG` | Every INSERT, UPDATE and DELETE (Phase VI) |
+| `STAT_AUDIT_LOG` | Old and new values of every INSERT, UPDATE and DELETE |
+| `HOLIDAYS` | Public holidays used by the weekday and holiday rule (Phase VI) |
+| `RULE_AUDIT_LOG` | Every attempt, ALLOWED or DENIED, with user, time, table and operation (Phase VI) |
 
 ## Planned PL/SQL Features
 
 | Feature | Where it is used |
 |---|---|
-| Procedure `add_player_season_stat` | Checks the player exists, rejects a duplicate, validates ranges and inserts a stat line |
-| Procedure `trade_player` | Moves a player to another team |
-| Function `team_win_pct` | Calculates wins ÷ (wins + losses), because the stored `win_pct` is inconsistent |
-| Function `points_per_36` | Scoring efficiency from points and minutes per game |
+| Procedure `recalc_win_pct` | Recalculates win percentage for a season and returns the rows updated in an OUT parameter, because the stored `win_pct` is inconsistent |
+| Procedure `list_season_leaders` | Lists the top N players of a season (N has a default value) |
+| Procedure `update_player_stat` | Corrects one per-game statistic of a player-season; validates the player-season, the statistic name and the value |
+| Function `league_avg_ppg` | Returns the league average points per game for a season |
 | Cursor `cur_season_leaders` | Parameterized by season; ranks the qualified players of that season |
 | Package `nba_players_pkg` | Groups all procedures, functions and the cursor |
 | Trigger `trg_validate_stat_line` | Blocks games outside 1–82, minutes above 48 and percentages outside 0–1 |
 | Trigger `trg_audit_stats` | Writes every INSERT, UPDATE and DELETE to `STAT_AUDIT_LOG` |
-| Restriction trigger | Blocks data changes on non-working days |
-| Custom exceptions | Unknown player and duplicate stat line |
+| Restriction trigger (simple and compound) | Denies INSERT, UPDATE and DELETE on weekdays and on holidays in `HOLIDAYS`; allows weekends |
+| Custom exceptions | Unknown player-season, invalid statistic name and invalid value |
 
 ## Phase I - Business Process Modeling
 
-**Process:** Player Season Stat Recording. A clerk enters a stat line, which is submitted to `add_player_season_stat`. The Oracle database checks that the player exists, rejects duplicates, validates the statistics, applies the non-working-day rule, inserts the record and writes an audit log entry. The clerk corrects any rejected entry. Analysts, coaches and scouts retrieve the data, and the auditor reviews the audit log.
+**Process:** Correcting and validating a player season statistic. A clerk chooses a player, season and statistic in the Streamlit form, which calls `update_player_stat`. The Oracle database checks that the player-season exists and the statistic name is valid, applies the weekday and holiday rule, validates the value, updates the record and writes audit entries (ALLOWED or DENIED). The clerk corrects any rejected entry. Analysts, coaches and scouts retrieve the data, and the auditor reviews the audit log.
 
 **Modeling tool:** draw.io (diagrams.net)
 
@@ -102,6 +102,8 @@ Seven tables are built from the data, and the eighth (the audit log) is created 
 | Normalization UNF → 1NF → 2NF → 3NF, field mapping, class demo | [`docs/design/normalization.md`](docs/design/normalization.md) |
 | Logical ERD (crow's-foot) | [`docs/design/erd.png`](docs/design/erd.png) |
 | Data dictionary | [`docs/design/data_dictionary.md`](docs/design/data_dictionary.md) |
+
+![Logical ERD](docs/design/erd.png)
 
 **Key findings from the data quality checks**
 
@@ -192,18 +194,18 @@ Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
 
 | Component | Objects |
 |---|---|
-| Functions (4) | `true_shooting_pct`, `team_win_pct`, `is_valid_stat_line`, `get_player_id` |
-| Procedures (4) | `add_player_season_stat`, `trade_player`, `get_player_summary`, `update_team_record` |
-| Package | `nba_players_pkg` (explicit cursor + BULK COLLECT, FORALL, private function) |
+| Functions (1) | `league_avg_ppg` |
+| Procedures (3) | `recalc_win_pct` (OUT parameter), `list_season_leaders` (default parameter), `update_player_stat` |
+| Package | `nba_players_pkg` holds `recalc_win_pct`, `list_season_leaders` and `league_avg_ppg` (explicit cursor + BULK COLLECT, FORALL, private function). `update_player_stat` is a standalone procedure |
 | Window functions (5) | RANK, LAG, running SUM, DENSE_RANK, AVG OVER |
-| Transactions | SAVEPOINT / ROLLBACK in `trade_player` (rollback proof in tests) |
+| Transactions | SAVEPOINT / ROLLBACK with a rollback proof in the tests |
 
 - Design answers: [plsql/README.md](plsql/README.md)
 - Code: [plsql/procedures](plsql/procedures), [plsql/functions](plsql/functions), [plsql/packages](plsql/packages), [plsql/analytics](plsql/analytics)
 - Test scripts : [tests/](tests/)
 - Evidence: [screenshots/](screenshots/)
 
-- ## Phase VI - Advanced Programming and Auditing
+## Phase VI - Advanced Programming and Auditing
 
 **Rule:** INSERT, UPDATE and DELETE are denied on weekdays (Monday to Friday) and on public holidays listed in `HOLIDAYS`. Every attempt, allowed or denied, is written to `RULE_AUDIT_LOG` with the user, date and time, table, operation and result.
 
@@ -238,10 +240,10 @@ Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
 Every script starts with a comment header with name, student ID, group and project name.
 
 ### PL/SQL, triggers and security
-- **Package `nba_players_pkg`:** `recalc_win_pct` (procedure with an OUT parameter), `list_season_leaders` (procedure), `league_avg_ppg` (function).
+- **Package `nba_players_pkg`:** `recalc_win_pct` (procedure with an OUT parameter), `list_season_leaders` (procedure), `league_avg_ppg` (function). **Standalone procedure:** `update_player_stat` (corrects one per-game statistic after validating the value and the statistic name).
 - **Triggers:** a weekday and holiday rule denies INSERT, UPDATE and DELETE; data changes are logged.
 - **Audit logs:** `RULE_AUDIT_LOG` (user, time, table, operation, ALLOWED or DENIED, reason) and `STAT_AUDIT_LOG` (old and new values, changed by, changed at).
-- **Access control:** the app uses a limited user `nba_app` with `SELECT` on six tables and `EXECUTE` on the package only. It cannot insert, update or delete directly.
+- **Access control:** the app uses a limited user `nba_app` with `SELECT` on six tables and `EXECUTE` on `nba_players_pkg` and `update_player_stat` only. It cannot insert, update or delete directly.
 - **SQL injection:** all queries use bind variables.
 - **Tracing:** two transactions traced with SQL Trace and TKPROF in `trace/`.
 - Full report: [docs/phase6_report.pdf](docs/phase6_report.pdf)
@@ -249,9 +251,9 @@ Every script starts with a comment header with name, student ID, group and proje
 ### Innovation
 **Option:** User interface. **Tool:** Python Streamlit with python-oracledb, connected to the real PDB.
 - Browse a season's top scorers and the league average (calls `league_avg_ppg`).
-- Compare two players across seasons.
-- "Run recalculation" button calls `recalc_win_pct`. On a weekday the trigger denies it and a DENIED row appears in `RULE_AUDIT_LOG`.
-- Audit tab shows ALLOWED and DENIED attempts.
+- Compare 2 to 4 players across seasons with bar, line and scatter charts.
+- Update one statistic (points, rebounds, assists, steals or blocks); the app calls `update_player_stat`. On a weekday the trigger denies it and a DENIED row appears in `RULE_AUDIT_LOG`.
+- Audit page shows ALLOWED and DENIED attempts.
 
 Details, setup and screenshots: [innovation/](innovation/)
 
@@ -261,8 +263,8 @@ Details, setup and screenshots: [innovation/](innovation/)
 Kaggle CSV (50,785 player rows, 1,410 team rows) → quality check and 3NF design → PDB → staging, cleaning and loading → PL/SQL logic → triggers and audit log → Streamlit app → results.
 
 ### Challenges
-- 143 duplicate player-season-team rows had to be removed during cleaning.
-- 600 player names are shared by more than one player ID, so the player ID is the key, not the name.
+- 143 duplicate player-season-team keys appeared because one raw ID (`P00001`) is shared by 46 players. No rows were deleted: the key became the pair (`player_id`, `player_name`), so all 50,785 stat lines were kept.
+- 600 player names are shared by more than one player ID, so a name is never a key, and the ID alone is not enough either; the pair (`player_id`, `player_name`) is used.
 - `mvp_winners.csv` is empty and `mvp_award` is 0 in the source, so awards are not used in the analysis.
 - The weekday rule is hard to test on a working day, so a date override was used for weekend and holiday tests.
 
@@ -277,7 +279,6 @@ Kaggle CSV (50,785 player rows, 1,410 team rows) → quality check and 3NF desig
 - Pipeline diagram: [docs/pipeline/data_pipeline.png](docs/pipeline/data_pipeline.png)
 - Screenshots: [screenshots/](screenshots/)
 
-- 
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
@@ -285,4 +286,4 @@ Kaggle CSV (50,785 player rows, 1,410 team rows) → quality check and 3NF desig
 - National Basketball Association. (2025). *NBA advanced stats official documentation and glossary*. NBA Media Central. https://www.nba.com/stats/help/glossary
 - Oracle Corporation. (2024). *Oracle Database PL/SQL language reference (21c/23ai)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/
 - Sarlis, V., & Tjortjis, C. (2020). Sports analytics: Evaluation of basketball players and team performance. *Information Systems, 93*, Article 101562. https://doi.org/10.1016/j.is.2020.101562
-- Sports Reference LLC. (2026). *Basketball-Reference database architecture and historical logs*. https://www.basketball-reference.com
+- Sports Reference LLC. (2026). *Basketball-Reference.com: Basketball statistics and history* [Website]. https://www.basketball-reference.com
