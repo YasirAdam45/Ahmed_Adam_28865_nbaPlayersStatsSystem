@@ -69,10 +69,3 @@ Open http://localhost:8501. The variables only last for the terminal window wher
 | `ORA-00904` | A column name in `app.py` does not match the table; check with `DESC` |
 
 ## Screenshots (`innovation/screenshots/`)
-Add these before submitting, each showing the app and the PDB name where possible:
-- [ ] `01_browse_seasons.png`
-- [ ] `02_compare_players.png`
-- [ ] `03_recalc_allowed.png` (weekend or holiday)
-- [ ] `04_recalc_denied_weekday.png`
-- [ ] `05_audit_log_denied_row.png`
-- [ ] `06_nba_app_blocked_delete.png` (user without privileges blocked)
