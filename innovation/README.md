@@ -6,8 +6,6 @@
 **Database:** Oracle PDB `b_28865_ahmed_nba_db`, schema `AHMED_ADMIN`
 
 ## What it does
-A web app that reads the live Oracle data and calls PL/SQL in the database. It contains no business rules; the PL/SQL package and the Phase VI triggers enforce them.
-
 A sidebar menu switches between four pages:
 
 | Menu page | What the user sees | Oracle objects used |
