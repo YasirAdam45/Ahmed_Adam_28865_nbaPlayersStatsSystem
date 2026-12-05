@@ -221,6 +221,63 @@ Business logic for the NBA Players Stats System, built in Oracle PL/SQL.
 **Testing on a normal weekday:** `rule_clock_pkg.set_test_date(...)` sets a test date for the current session only, so weekend and holiday behaviour is tested without changing the system clock.
 
 
+## Phase VII - Documentation, Innovation and Final Presentation
+
+**PDB:** `b_28865_ahmed_nba_db` | **Group:** B
+
+### How to run (in order)
+1. `database/setup/01_create_pdb.sql` to `05_verify.sql` (PDB, admin user, tablespaces, archive log check, verification)
+2. `database/ddl/01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, `04_views.sql`
+3. `database/dml/05_staging_load.sql`, `06_clean.sql`, `07_load_tables.sql`
+4. `database/tests/08_constraint_tests.sql`, `09_cascade_tests.sql`, `10_validation.sql`
+5. `plsql/functions/`, `plsql/procedures/`, `plsql/packages/` (spec before body), then `plsql/analytics/`
+6. `plsql/triggers/` (HOLIDAYS table, check function, simple and compound triggers)
+7. `tests/` scripts, then the audit queries in `queries/`
+8. Innovation: see [innovation/README.md](innovation/README.md)
+
+Every script starts with a comment header with name, student ID, group and project name.
+
+### PL/SQL, triggers and security
+- **Package `nba_players_pkg`:** `recalc_win_pct` (procedure with an OUT parameter), `list_season_leaders` (procedure), `league_avg_ppg` (function).
+- **Triggers:** a weekday and holiday rule denies INSERT, UPDATE and DELETE; data changes are logged.
+- **Audit logs:** `RULE_AUDIT_LOG` (user, time, table, operation, ALLOWED or DENIED, reason) and `STAT_AUDIT_LOG` (old and new values, changed by, changed at).
+- **Access control:** the app uses a limited user `nba_app` with `SELECT` on six tables and `EXECUTE` on the package only. It cannot insert, update or delete directly.
+- **SQL injection:** all queries use bind variables.
+- **Tracing:** two transactions traced with SQL Trace and TKPROF in `trace/`.
+- Full report: [docs/phase6_report.pdf](docs/phase6_report.pdf)
+
+### Innovation
+**Option:** User interface. **Tool:** Python Streamlit with python-oracledb, connected to the real PDB.
+- Browse a season's top scorers and the league average (calls `league_avg_ppg`).
+- Compare two players across seasons.
+- "Run recalculation" button calls `recalc_win_pct`. On a weekday the trigger denies it and a DENIED row appears in `RULE_AUDIT_LOG`.
+- Audit tab shows ALLOWED and DENIED attempts.
+
+Details, setup and screenshots: [innovation/](innovation/)
+
+### Data pipeline
+![Data pipeline](docs/pipeline/data_pipeline.png)
+
+Kaggle CSV (50,785 player rows, 1,410 team rows) → quality check and 3NF design → PDB → staging, cleaning and loading → PL/SQL logic → triggers and audit log → Streamlit app → results.
+
+### Challenges
+- 143 duplicate player-season-team rows had to be removed during cleaning.
+- 600 player names are shared by more than one player ID, so the player ID is the key, not the name.
+- `mvp_winners.csv` is empty and `mvp_award` is 0 in the source, so awards are not used in the analysis.
+- The weekday rule is hard to test on a working day, so a date override was used for weekend and holiday tests.
+
+### Future work
+- Role-based logins for coaches and analysts.
+- More metrics (PER, BPM) compared across eras.
+- Host the app so users need no local setup.
+- Forecast player trends with analytic SQL.
+
+### Submission files
+- Presentation: [docs/presentation/](docs/presentation/)
+- Pipeline diagram: [docs/pipeline/data_pipeline.png](docs/pipeline/data_pipeline.png)
+- Screenshots: [screenshots/](screenshots/)
+
+- 
 ## References
 
 - Kubatko, J., Oliver, D., Pelton, K., & Rosenbaum, D. T. (2007). A starting point for analyzing basketball statistics. *Journal of Quantitative Analysis in Sports, 3*(3). https://doi.org/10.2202/1559-0410.1070
